@@ -28,4 +28,15 @@ describe provider_class do
       )
     end
   end
+
+  { false => %w[create-zone load-zone], true => %w[create-zone load-zone rectify-zone] }.each do |rectify, commands|
+    it "runs #{commands.join(', ')} with rectify => #{rectify}" do
+      resource[:content] = ''
+      resource[:rectify] = rectify
+      calls = []
+      allow(provider).to receive(:pdnsutil) { |_options, command| calls << command }
+      provider.create
+      expect(calls).to eq(commands)
+    end
+  end
 end

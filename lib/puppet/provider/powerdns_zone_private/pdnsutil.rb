@@ -46,6 +46,7 @@ Puppet::Type.type(:powerdns_zone_private).provide(
     tmpfile.write(resource[:content].gsub(%r{_SERIAL_}, serial))
     tmpfile.rewind
     pdnsutil(pdnsutil_options, 'load-zone', resource[:name], tmpfile.path)
+    pdnsutil(pdnsutil_options, 'rectify-zone', resource[:name]) if resource[:rectify]
   ensure
     tmpfile.close
     tmpfile.unlink
