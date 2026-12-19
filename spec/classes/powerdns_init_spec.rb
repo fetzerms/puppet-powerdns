@@ -420,7 +420,7 @@ describe 'powerdns', type: :class do
               'ensure' => 'file',
               'owner' => 'root',
               'group' => 'pdns',
-              'mode' => '0664',
+              'mode' => '0660',
             )
           end
 
@@ -429,7 +429,7 @@ describe 'powerdns', type: :class do
               'ensure' => 'directory',
               'owner' => 'root',
               'group' => 'pdns',
-              'mode' => '0664',
+              'mode' => '0770',
             )
           end
 

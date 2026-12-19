@@ -32,16 +32,18 @@ class powerdns::backends::sqlite (
     }
   }
   if $powerdns::backend_create_tables {
+    # The database contains the DNSSEC private keys and TSIG keys, so other users
+    # must not be able to read it.
     file { dirname($powerdns::db_file):
       ensure  => directory,
-      mode    => '0664',
+      mode    => '0770',
       owner   => $powerdns::authoritative_file_owner,
       group   => $powerdns::authoritative_file_group,
       require => Package[$powerdns::authoritative_package_name],
     }
     -> file { $powerdns::db_file:
       ensure => file,
-      mode   => '0664',
+      mode   => '0660',
       owner  => $powerdns::authoritative_file_owner,
       group  => $powerdns::authoritative_file_group,
     }
