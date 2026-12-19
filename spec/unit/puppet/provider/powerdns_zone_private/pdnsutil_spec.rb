@@ -17,4 +17,15 @@ describe provider_class do
   it 'has its name set' do
     expect(resource[:name]).to eq('example.com')
   end
+
+  ['', '.'].each do |dot|
+    it "reads a zone with owner names ending in '#{dot}'" do
+      allow(provider).to receive(:pdnsutil).and_return(
+        "$ORIGIN .\nexample.com#{dot}\t3600\tIN\tSOA\tns1.example.com. root.example.com. 42 1 2 3 4\nexample.com#{dot}\t3600\tIN\tNS\tns1.example.com.\n",
+      )
+      expect(provider.content).to eq(
+        "$ORIGIN .\nexample.com\t3600\tIN\tNS\tns1.example.com.\nexample.com\t3600\tIN\tSOA\tns1.example.com. root.example.com. _SERIAL_ 1 2 3 4\n",
+      )
+    end
+  end
 end

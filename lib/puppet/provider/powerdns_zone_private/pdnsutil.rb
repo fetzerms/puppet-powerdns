@@ -62,7 +62,8 @@ Puppet::Type.type(:powerdns_zone_private).provide(
     return '' unless resource[:manage_records]
 
     c = pdnsutil(pdnsutil_options, 'list-zone', resource[:name])
-    records = c.split("\n")
+    # pdnsutil 5.x prints the owner names with a trailing dot
+    records = c.split("\n").map { |r| r.sub(%r{\A(\S+)\.\t}, "\\1\t") }
     soanr = find_soa(records)
     if soanr == 'notfound'
       @serial = '1'
