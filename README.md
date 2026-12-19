@@ -292,6 +292,29 @@ powerdns_record { 'www-server':
 Note: if the target zone is not managed with a `powerdns_zone` resource,
 `powerdns_record` does not change anything.
 
+### Manage the DNSSEC keys of a zone
+
+Existing DNSSEC keys can be imported into a zone with the `powerdns_zone_key`
+resource. This is useful to keep the keys (and so the DS record at the
+registrar) when moving a zone from BIND, or to use the same keys on several
+independent servers:
+
+```puppet
+powerdns_zone_key { 'example.org KSK':
+  zone     => 'example.org',
+  role     => 'ksk',
+  key_file => '/etc/powerdns/keys/Kexample.org.+013+12345.private',
+}
+powerdns_zone_key { 'example.org ZSK':
+  zone     => 'example.org',
+  role     => 'zsk',
+  key_file => '/etc/powerdns/keys/Kexample.org.+013+54321.private',
+}
+```
+
+The key file is not managed by this resource. Keys which are not managed with
+Puppet are not removed.
+
 ### Manage autoprimaries (automatic provisioning of secondaries)
 
 It's possible to manage the autoprimaries with Puppet. For a description of the

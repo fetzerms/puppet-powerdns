@@ -29,6 +29,7 @@ Supported up to recursor version 5.2.
 * [`powerdns_autoprimary`](#powerdns_autoprimary): ensures autoprimary servers (for automatic provisioning of secondaries)
 * [`powerdns_record`](#powerdns_record): ensure a zone exists.
 * [`powerdns_zone`](#powerdns_zone): ensure a zone exists. The zone is managed using the resource powerdns_zone_private
+* [`powerdns_zone_key`](#powerdns_zone_key): Imports an existing DNSSEC key from a file into a zone.
 * [`powerdns_zone_private`](#powerdns_zone_private): ensure a zone exists. This is a private class do NOT use it in your mannifests instead use powerdns_zone which will call this resource with t
 
 ### Data types
@@ -1029,6 +1030,113 @@ Default value: `3600`
 ensure parameter for the zone, use present/absent
 
 Default value: `present`
+
+### <a name="powerdns_zone_key"></a>`powerdns_zone_key`
+
+The key is identified by its key tag and its role. Keys of the zone that
+are not managed with Puppet are left alone. The zone is rectified after
+each change.
+
+The zone must exist. If it is managed with `powerdns_zone`, that resource
+is required automatically, as is the file resource of the key file.
+
+#### Examples
+
+##### Sign a zone with existing keys
+
+```puppet
+powerdns_zone_key { 'example.org KSK':
+  zone     => 'example.org',
+  role     => 'ksk',
+  key_file => '/etc/powerdns/keys/Kexample.org.+013+12345.private',
+}
+```
+
+#### Properties
+
+The following properties are available in the `powerdns_zone_key` type.
+
+##### `active`
+
+Valid values: `true`, `false`
+
+Whether the key is used for signing.
+
+Default value: `true`
+
+##### `ensure`
+
+Valid values: `present`, `absent`
+
+Whether the key should be present in the zone or absent.
+
+Default value: `present`
+
+##### `published`
+
+Valid values: `true`, `false`
+
+Whether the key is published in the DNSKEY records of the zone.
+
+Default value: `true`
+
+#### Parameters
+
+The following parameters are available in the `powerdns_zone_key` type.
+
+* [`config_dir`](#-powerdns_zone_key--config_dir)
+* [`config_name`](#-powerdns_zone_key--config_name)
+* [`key_file`](#-powerdns_zone_key--key_file)
+* [`keytag`](#-powerdns_zone_key--keytag)
+* [`name`](#-powerdns_zone_key--name)
+* [`provider`](#-powerdns_zone_key--provider)
+* [`role`](#-powerdns_zone_key--role)
+* [`zone`](#-powerdns_zone_key--zone)
+
+##### <a name="-powerdns_zone_key--config_dir"></a>`config_dir`
+
+Location directory of pdns.conf for the pdnsutil --config-dir parameter, defaults to '' which will take the system
+default.
+
+Default value: `''`
+
+##### <a name="-powerdns_zone_key--config_name"></a>`config_name`
+
+Virtual configuration name for the pdnsutil --config-name parameter, defaults to '' which will ignore the parameter.
+
+Default value: `''`
+
+##### <a name="-powerdns_zone_key--key_file"></a>`key_file`
+
+Path of the private key file in the format of BIND (`K<zone>.+<algorithm>+<key tag>.private`).
+Required if the key should be present.
+
+##### <a name="-powerdns_zone_key--keytag"></a>`keytag`
+
+The key tag (key id) of the key. Defaults to the key tag in the name of `key_file`, if it is named like BIND does it.
+
+##### <a name="-powerdns_zone_key--name"></a>`name`
+
+namevar
+
+An arbitrary name for the resource.
+
+##### <a name="-powerdns_zone_key--provider"></a>`provider`
+
+The specific backend to use for this `powerdns_zone_key` resource. You will seldom need to specify this --- Puppet will
+usually discover the appropriate provider for your platform.
+
+##### <a name="-powerdns_zone_key--role"></a>`role`
+
+Valid values: `ksk`, `zsk`
+
+The role of the key, `ksk` (flags 257) or `zsk` (flags 256).
+
+Default value: `ksk`
+
+##### <a name="-powerdns_zone_key--zone"></a>`zone`
+
+The zone the key belongs to.
 
 ### <a name="powerdns_zone_private"></a>`powerdns_zone_private`
 
