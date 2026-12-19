@@ -51,6 +51,11 @@ Puppet::Type.newtype(:powerdns_zone) do
     defaultto :true
   end
 
+  newparam(:rectify, boolean: true, parent: Puppet::Parameter::Boolean) do
+    desc 'Whether to rectify the zone after loading its records. Needed for zones signed by PowerDNS.'
+    defaultto :false
+  end
+
   newparam(:soa_ttl) do
     desc 'ttl for SOA record'
     defaultto '3600'
@@ -155,7 +160,8 @@ Puppet::Type.newtype(:powerdns_zone) do
        config_name
        config_dir
        show_diff
-       manage_records].each do |p|
+       manage_records
+       rectify].each do |p|
       powerdns_zone_private_opts[p] = self[p] unless self[p].nil?
     end
     powerdns_zone_private_opts['ensure'] = self['zone_ensure']

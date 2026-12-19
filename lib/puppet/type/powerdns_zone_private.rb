@@ -49,6 +49,11 @@ Puppet::Type.newtype(:powerdns_zone_private) do
     defaultto :false
   end
 
+  newparam(:rectify, boolean: true, parent: Puppet::Parameter::Boolean) do
+    desc 'Whether to rectify the zone after loading its records. Needed for zones signed by PowerDNS.'
+    defaultto :false
+  end
+
   newproperty(:content) do
     desc "Content (records) of the zone. This must match the output of 'pdnsutil list-zone ZONE|sort'."
 

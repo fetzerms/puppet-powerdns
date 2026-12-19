@@ -924,6 +924,7 @@ The following parameters are available in the `powerdns_zone` type.
 * [`config_name`](#-powerdns_zone--config_name)
 * [`manage_records`](#-powerdns_zone--manage_records)
 * [`name`](#-powerdns_zone--name)
+* [`rectify`](#-powerdns_zone--rectify)
 * [`show_diff`](#-powerdns_zone--show_diff)
 * [`soa_class`](#-powerdns_zone--soa_class)
 * [`soa_expire`](#-powerdns_zone--soa_expire)
@@ -964,6 +965,14 @@ Default value: `true`
 namevar
 
 name of the zone name as namevar
+
+##### <a name="-powerdns_zone--rectify"></a>`rectify`
+
+Valid values: `true`, `false`, `yes`, `no`
+
+Whether to rectify the zone after loading its records. Needed for zones signed by PowerDNS.
+
+Default value: `false`
 
 ##### <a name="-powerdns_zone--show_diff"></a>`show_diff`
 
@@ -1059,6 +1068,7 @@ The following parameters are available in the `powerdns_zone_private` type.
 * [`config_name`](#-powerdns_zone_private--config_name)
 * [`manage_records`](#-powerdns_zone_private--manage_records)
 * [`name`](#-powerdns_zone_private--name)
+* [`rectify`](#-powerdns_zone_private--rectify)
 * [`show_diff`](#-powerdns_zone_private--show_diff)
 
 ##### <a name="-powerdns_zone_private--config_dir"></a>`config_dir`
@@ -1086,6 +1096,14 @@ Default value: `true`
 namevar
 
 name of the zone name as namevar
+
+##### <a name="-powerdns_zone_private--rectify"></a>`rectify`
+
+Valid values: `true`, `false`, `yes`, `no`
+
+Whether to rectify the zone after loading its records. Needed for zones signed by PowerDNS.
+
+Default value: `false`
 
 ##### <a name="-powerdns_zone_private--show_diff"></a>`show_diff`
 

@@ -17,4 +17,15 @@ describe provider_class do
   it 'has its name set' do
     expect(resource[:name]).to eq('example.com')
   end
+
+  { false => %w[create-zone load-zone], true => %w[create-zone load-zone rectify-zone] }.each do |rectify, commands|
+    it "runs #{commands.join(', ')} with rectify => #{rectify}" do
+      resource[:content] = ''
+      resource[:rectify] = rectify
+      calls = []
+      allow(provider).to receive(:pdnsutil) { |_options, command| calls << command }
+      provider.create
+      expect(calls).to eq(commands)
+    end
+  end
 end
